@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shubham Ray — Software Developer</title>
+  <meta name="description" content="Portfolio of Shubham Ray, Computer Science Engineering student at SRM University, Andhra Pradesh. C, Java, JavaScript, DSA &amp; Web Development." />
+
+  <!-- Kanit font (weights 300–900) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="assets/portrait/rest.png" type="image/png" />
+</head>
+<body>
+  <div class="page-wrapper" id="top">
+
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <section class="hero-section" id="hero">
+      <!-- Navbar -->
+      <header class="hero-nav fade-in" data-delay="0" style="--fade-y: -20px;">
+        <nav aria-label="Primary">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <!-- Subtle ambient studio radial glow behind the 3D portrait -->
+      <div class="hero-ambient" aria-hidden="true"></div>
+
+      <!-- Massive background gradient heading -->
+      <div class="hero-heading-wrap">
+        <h1 class="hero-heading fade-in" data-delay="150" style="--fade-y: 40px;">
+          Hi, i&rsquo;m shubham
+        </h1>
+      </div>
+
+      <!-- The Living 3D Male Portrait (exact centered absolute layer) -->
+      <div class="hero-portrait-wrap" id="magnetWrap" role="img" aria-label="Interactive 3D portrait of Shubham Ray. Move cursor to track eyes, hover features to react, tap or grab and stretch.">
+        <div class="hero-portrait-inner fade-in" id="magnetInner" style="--fade-y: 30px;" data-delay="600">
+          <img id="faceFallback" src="assets/portrait/rest.png" alt="3D Portrait of Shubham Ray" draggable="false" />
+          <canvas id="faceGl" aria-hidden="true"></canvas>
+          <div id="faceProps" aria-hidden="true">
+            <svg id="faceFly" viewBox="0 0 32 32">
+              <path class="wing" d="M15 15C12 9.500 4.500 8.500 2 13c2.500 4.500 10 4.500 13 2z"/>
+              <path class="wing r" d="M17 15c3-5.500 10.500-6.500 13-2-2.500 4.500-10 4.500-13 2z"/>
+              <ellipse cx="16" cy="19.500" rx="4" ry="6.500"/>
+              <circle cx="16" cy="11.500" r="3.300"/>
+            </svg>
+            <svg id="faceHand" viewBox="0 0 32 32">
+              <path class="open" d="M10.500 16.500V8.200a1.800 1.800 0 0 1 3.600 0V14v-8a1.800 1.800 0 0 1 3.600 0V14 7a1.800 1.800 0 0 1 3.600 0v8-5a1.800 1.800 0 0 1 3.600 0v10.500c0 5-3.400 8.500-8.400 8.500-3.600 0-5.700-1.600-7.600-4.600l-3.500-5.600c-.6-1 .1-2.200 1.200-2.400 1-.2 1.900.2 2.600 1z"/>
+              <path class="grab" d="M10.500 17v-3.300a1.800 1.800 0 0 1 3.600 0V14v-1.800a1.800 1.800 0 0 1 3.600 0V14v-1.300a1.800 1.800 0 0 1 3.600 0V14v-.3a1.800 1.800 0 0 1 3.600 0v6.800c0 5-3.400 8.500-8.400 8.500-3.600 0-5.700-1.600-7.600-4.600l-2.300-3.700c-.6-1 .1-2.200 1.200-2.400 1-.2 1.900.2 2.700 1z"/>
+            </svg>
+          </div>
+          <!-- Subtle interactive chip -->
+          <div class="portrait-hint" id="portraitHint" aria-hidden="true">
+            <span class="hint-dot"></span>
+            <span id="hintLabel">Tap hair or tee for colors &middot; Hover &amp; stretch</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="hero-bottom">
+        <div class="hero-tagline fade-in" data-delay="350" style="--fade-y: 20px;">
+          <p>a computer science student crafting clean software &amp; interactive digital experiences</p>
+          <span class="hero-meta-chip">
+            <span class="pulse-dot"></span>
+            SRM University, AP &middot; B.Tech &rsquo;30
+          </span>
+        </div>
+
+        <div class="fade-in" data-delay="500" style="--fade-y: 20px;">
+          <div class="magnet-wrap" data-magnet-strength="5" data-magnet-padding="60">
+            <a href="#contact" class="contact-btn">Contact Me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. MARQUEE SECTION ==================== -->
+    <section class="marquee-section" id="marquee" aria-label="Visual showcase strip">
+      <div class="marquee-track-outer">
+        <div class="marquee-row" id="marqueeRow1"></div>
+      </div>
+      <div class="marquee-track-outer">
+        <div class="marquee-row" id="marqueeRow2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. ABOUT SECTION ==================== -->
+    <section class="about-section" id="about">
+      <!-- Four floating 3D decorative corner assets -->
+      <img
+        class="about-deco about-deco-tl fade-in"
+        data-delay="100" data-duration="900"
+        style="--fade-x: -80px; --fade-y: 0px;"
+        src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/moon_icon.11395d36.png"
+        alt="" loading="lazy" aria-hidden="true"
+        onerror="this.style.display='none'"
+      />
+      <img
+        class="about-deco about-deco-bl fade-in"
+        data-delay="250" data-duration="900"
+        style="--fade-x: -80px; --fade-y: 0px;"
+        src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/p59_1.4659672e.png"
+        alt="" loading="lazy" aria-hidden="true"
+        onerror="this.style.display='none'"
+      />
+      <img
+        class="about-deco about-deco-tr fade-in"
+        data-delay="150" data-duration="900"
+        style="--fade-x: 80px; --fade-y: 0px;"
+        src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/lego_icon-1.703bb594.png"
+        alt="" loading="lazy" aria-hidden="true"
+        onerror="this.style.display='none'"
+      />
+      <img
+        class="about-deco about-deco-br fade-in"
+        data-delay="300" data-duration="900"
+        style="--fade-x: 80px; --fade-y: 0px;"
+        src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png"
+        alt="" loading="lazy" aria-hidden="true"
+        onerror="this.style.display='none'"
+      />
+
+      <div class="about-inner">
+        <div class="about-text-group">
+          <h2 class="section-heading hero-heading fade-in" data-delay="0" style="--fade-y: 40px;">
+            About me
+          </h2>
+          <p class="animated-text" id="aboutAnimatedText" data-text="I'm Shubham Ray, an enthusiastic Computer Science Engineering student at SRM University, Andhra Pradesh. With a growing foundation in C, Java, JavaScript, HTML, CSS, and Data Structures & Algorithms, I enjoy building practical software solutions and am seeking a Software Development Internship to contribute to real-world projects."></p>
+        </div>
+
+        <!-- Clean Education & Objective Strip (strictly from resume) -->
+        <div class="about-stats fade-in" data-delay="200" style="--fade-y: 24px;">
+          <div class="stat-pill">
+            <span class="stat-kicker">Education</span>
+            <span class="stat-val">B.Tech CSE &middot; SRM AP</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-kicker">Graduation</span>
+            <span class="stat-val">Expected 2030</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-kicker">Goal</span>
+            <span class="stat-val">SWE Internship</span>
+          </div>
+        </div>
+
+        <div class="magnet-wrap" data-magnet-strength="5" data-magnet-padding="60">
+          <a href="#contact" class="contact-btn">Contact Me</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SERVICES / SKILLS SECTION ==================== -->
+    <section class="services-section" id="skills">
+      <div class="services-inner">
+        <h2 class="section-heading dark-heading fade-in" data-delay="0" style="--fade-y: 40px;">
+          Skills
+        </h2>
+
+        <div class="services-list">
+          <article class="service-item fade-in" data-delay="0">
+            <div class="service-num">01</div>
+            <div class="service-body">
+              <h3 class="service-title">Programming Languages</h3>
+              <p class="service-desc">Writing clean, structured logic in <strong>C, Java, and JavaScript</strong> &mdash; combining low-level programming discipline with modern scripting versatility.</p>
+              <div class="skill-tags">
+                <span>C</span><span>Java</span><span>JavaScript</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-item fade-in" data-delay="100">
+            <div class="service-num">02</div>
+            <div class="service-body">
+              <h3 class="service-title">Data Structures &amp; Algorithms</h3>
+              <p class="service-desc">Actively practicing DSA to sharpen algorithmic thinking, break down complex problems systematically, and write efficient, reliable code.</p>
+              <div class="skill-tags">
+                <span>DSA</span><span>Problem-Solving</span><span>Logical Thinking</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-item fade-in" data-delay="200">
+            <div class="service-num">03</div>
+            <div class="service-body">
+              <h3 class="service-title">Web Technologies</h3>
+              <p class="service-desc">Designing responsive, modern web interfaces using semantic <strong>HTML</strong>, expressive <strong>CSS</strong>, fluid typography, and interactive motion.</p>
+              <div class="skill-tags">
+                <span>HTML5</span><span>CSS3</span><span>Responsive UI</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-item fade-in" data-delay="300">
+            <div class="service-num">04</div>
+            <div class="service-body">
+              <h3 class="service-title">Software Development</h3>
+              <p class="service-desc">Turning requirements into practical software solutions &mdash; organizing structured data, managing user workflows, and shipping code on GitHub.</p>
+              <div class="skill-tags">
+                <span>Structured Design</span><span>Git &amp; GitHub</span><span>Debugging</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-item fade-in" data-delay="400">
+            <div class="service-num">05</div>
+            <div class="service-body">
+              <h3 class="service-title">Self-Directed Learning</h3>
+              <p class="service-desc">Continuously strengthening Java &amp; C fundamentals, exploring software engineering practices, and building hands-on projects every semester.</p>
+              <div class="skill-tags">
+                <span>B.Tech CSE</span><span>SRM University AP</span><span>Class of 2030</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. PROJECTS SECTION ==================== -->
+    <section class="projects-section" id="projects">
+      <div class="projects-inner">
+        <h2 class="section-heading hero-heading fade-in" data-delay="0" style="--fade-y: 40px;">
+          Project
+        </h2>
+
+        <div class="cards-stack" id="cardsStack">
+
+          <!-- PROJECT 01: College Course Registration System (from resume!) -->
+          <div class="card-slot" data-index="0">
+            <article class="project-card">
+              <div class="card-top">
+                <div class="card-title-group">
+                  <span class="card-num">01</span>
+                  <div class="card-meta">
+                    <span class="card-cat">C Programming &middot; Academic Build</span>
+                    <h3 class="card-name">College Course Registration System</h3>
+                  </div>
+                </div>
+                <button type="button" class="live-btn" id="openCrsDemo">
+                  Live Demo
+                </button>
+              </div>
+
+              <div class="card-grid">
+                <div class="card-col-left">
+                  <!-- Top tile: Highlights panel -->
+                  <div class="card-tile tile-top tile-code">
+                    <div class="tile-label">main.c &mdash; core workflow</div>
+                    <pre class="mini-code"><code><span class="ck">typedef struct</span> {
+  <span class="ck">int</span> id;
+  <span class="ck">char</span> code[<span class="cn">12</span>];
+  <span class="ck">char</span> title[<span class="cn">48</span>];
+  <span class="ck">int</span> credits, enrolled;
+} <span class="ct">Course</span>;
+
+<span class="ck">void</span> <span class="cf">registerCourse</span>(<span class="ct">Course</span> *c) {
+  <span class="ck">if</span> (c-&gt;enrolled &lt; MAX_SEATS) c-&gt;enrolled++;
+}</code></pre>
+                  </div>
+                  <!-- Bottom tile: Bullet summary from resume -->
+                  <div class="card-tile tile-bottom tile-info">
+                    <span class="tile-label">Key Highlights</span>
+                    <ul class="tile-bullets">
+                      <li>Developed a college course registration system using C</li>
+                      <li>Applied fundamental programming concepts &amp; logical problem-solving</li>
+                      <li>Organized &amp; managed course registration records cleanly</li>
+                      <li>Gained hands-on experience in software development</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- Right tall tile: Interactive preview -->
+                <div class="card-tile tile-right tile-crs-visual">
+                  <div class="visual-chrome">
+                    <div class="chrome-dots"><i></i><i></i><i></i></div>
+                    <span>course_reg.exe &mdash; SRM AP</span>
+                  </div>
+                  <div class="crs-preview-body">
+                    <div class="crs-term-line"><span class="t-prompt">$</span> ./course_reg</div>
+                    <div class="crs-term-box">
+                      <div class="crs-term-head">COLLEGE COURSE REGISTRATION SYSTEM</div>
+                      <div class="crs-term-row"><span>[1]</span> View Available Courses</div>
+                      <div class="crs-term-row active"><span>[2]</span> Register Student for Course</div>
+                      <div class="crs-term-row"><span>[3]</span> Drop Registered Course</div>
+                      <div class="crs-term-row"><span>[4]</span> Display Registration Summary</div>
+                    </div>
+                    <div class="crs-term-out">
+                      <div class="t-ok">&#10003; Enrolled: CS201 Data Structures (4 credits)</div>
+                      <div class="t-dim">Seats updated &middot; Record saved successfully.</div>
+                    </div>
+                    <button type="button" class="crs-launch-chip" data-open-crs="1">
+                      Try Interactive Terminal &rarr;
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- PROJECT 02: DSA Practice & Interactive Algorithm Lab -->
+          <div class="card-slot" data-index="1">
+            <article class="project-card">
+              <div class="card-top">
+                <div class="card-title-group">
+                  <span class="card-num">02</span>
+                  <div class="card-meta">
+                    <span class="card-cat">Self-Directed &middot; Java &amp; C</span>
+                    <h3 class="card-name">DSA &amp; Problem-Solving Lab</h3>
+                  </div>
+                </div>
+                <button type="button" class="live-btn" id="dsaRunBtn">
+                  Run Sort
+                </button>
+              </div>
+
+              <div class="card-grid">
+                <div class="card-col-left">
+                  <div class="card-tile tile-top tile-info">
+                    <span class="tile-label">Focus Areas</span>
+                    <div class="dsa-pills">
+                      <span>Arrays</span><span>Linked Lists</span><span>Stacks</span>
+                      <span>Queues</span><span>Recursion</span><span>Sorting</span>
+                      <span>Binary Search</span><span>Trees</span>
+                    </div>
+                  </div>
+                  <div class="card-tile tile-bottom tile-info">
+                    <span class="tile-label">Technical Development</span>
+                    <ul class="tile-bullets">
+                      <li>Practicing Data Structures &amp; Algorithms daily</li>
+                      <li>Strengthening Java and C programming fundamentals</li>
+                      <li>Analyzing time &amp; space trade-offs for each approach</li>
+                      <li>Translating logical patterns into clean reusable functions</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- Right tall tile: Live interactive sorting visualizer! -->
+                <div class="card-tile tile-right tile-dsa-visual">
+                  <div class="visual-chrome">
+                    <div class="chrome-dots"><i></i><i></i><i></i></div>
+                    <span>bubble_vs_quick_lab.js</span>
+                    <span class="dsa-status" id="dsaStatus">Ready</span>
+                  </div>
+                  <div class="dsa-bars-wrap" id="dsaBars" aria-label="Interactive sorting visualization"></div>
+                  <div class="dsa-controls">
+                    <button type="button" class="mini-pill" id="dsaShuffle">Shuffle</button>
+                    <button type="button" class="mini-pill primary" id="dsaSort">Sort Array</button>
+                    <span class="dsa-complexity" id="dsaOps">0 swaps</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- PROJECT 03: Interactive 3D Living Portfolio -->
+          <div class="card-slot" data-index="2">
+            <article class="project-card">
+              <div class="card-top">
+                <div class="card-title-group">
+                  <span class="card-num">03</span>
+                  <div class="card-meta">
+                    <span class="card-cat">Web Dev &middot; HTML / CSS / JS / WebGL</span>
+                    <h3 class="card-name">Living 3D Portfolio Engine</h3>
+                  </div>
+                </div>
+                <a href="#hero" class="live-btn">
+                  Back to Hero
+                </a>
+              </div>
+
+              <div class="card-grid">
+                <div class="card-col-left">
+                  <div class="card-tile tile-top tile-code">
+                    <div class="tile-label">portrait-engine.js &mdash; physics</div>
+                    <pre class="mini-code"><code><span class="ck">const</span> N = <span class="cn">72</span>, H = <span class="cn">1</span> / <span class="cn">240</span>;
+<span class="ck">function</span> <span class="cf">untangle</span>() {
+  <span class="ck">for</span> (<span class="ck">let</span> pass = <span class="cn">0</span>; pass &lt; <span class="cn">2</span>; pass++) {
+    orderRows(sx, restX, GAP);
+    orderCols(sy, restY, GAP);
+  }
+}</code></pre>
+                  </div>
+                  <div class="card-tile tile-bottom tile-info">
+                    <span class="tile-label">Engineering Craft</span>
+                    <ul class="tile-bullets">
+                      <li>72&times;72 damped wave soft-body mesh at fixed 1/240s step</li>
+                      <li>Anti-fold row/column untangle solver prevents tearing</li>
+                      <li>Pixel-aligned 3D CGI male portrait with real eye gaze</li>
+                      <li>Dynamic rim lighting, hair-tint shader &amp; idle acts</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="card-tile tile-right tile-portrait-preview">
+                  <div class="preview-orb-glow"></div>
+                  <img src="assets/portrait/rest.png" alt="3D Living Portrait preview" loading="lazy" />
+                  <div class="preview-badge-row">
+                    <span>WebGL</span>
+                    <span>Soft-Body Physics</span>
+                    <span>60 FPS</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. CONTACT & FOOTER SECTION ==================== -->
+    <section class="contact-section" id="contact">
+      <div class="contact-inner">
+        <h2 class="section-heading hero-heading fade-in" data-delay="0" style="--fade-y: 40px;">
+          Let&rsquo;s connect
+        </h2>
+        <p class="contact-sub fade-in" data-delay="120" style="--fade-y: 20px;">
+          Seeking a <strong>Software Development Internship</strong> to apply programming knowledge, collaborate on real-world products, and grow as a software engineer.
+        </p>
+
+        <div class="contact-grid">
+          <!-- Direct channels from Shubham's resume -->
+          <div class="contact-cards fade-in" data-delay="180" style="--fade-y: 24px;">
+            <div class="info-card">
+              <div class="info-card-label">Email</div>
+              <div class="info-card-row">
+                <a href="mailto:rayshubham120@gmail.com" class="info-card-value">rayshubham120@gmail.com</a>
+                <button type="button" class="copy-btn" data-copy="rayshubham120@gmail.com" aria-label="Copy email address">Copy</button>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-card-label">Phone</div>
+              <div class="info-card-row">
+                <a href="tel:+917368866046" class="info-card-value">+91 7368866046</a>
+                <button type="button" class="copy-btn" data-copy="+91 7368866046" aria-label="Copy phone number">Copy</button>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-card-label">Location &amp; Education</div>
+              <div class="info-card-value muted">SRM University, Andhra Pradesh &middot; B.Tech CSE &rsquo;30</div>
+            </div>
+
+            <div class="social-row">
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="social-pill">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                LinkedIn
+              </a>
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="social-pill">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                GitHub
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Message Form (opens prefilled email client) -->
+          <form class="contact-form fade-in" id="contactForm" data-delay="260" style="--fade-y: 24px;">
+            <div class="field-group">
+              <label for="senderName">Your Name</label>
+              <input id="senderName" name="name" type="text" placeholder="Recruiter / Developer Name" required />
+            </div>
+            <div class="field-group">
+              <label for="senderEmail">Email</label>
+              <input id="senderEmail" name="email" type="email" placeholder="you@company.com" required />
+            </div>
+            <div class="field-group">
+              <label for="senderMsg">Message</label>
+              <textarea id="senderMsg" name="message" rows="4" placeholder="Hi Shubham, I'd love to discuss an internship opportunity..." required></textarea>
+            </div>
+            <button type="submit" class="contact-btn form-submit">Send Message</button>
+          </form>
+        </div>
+
+        <footer class="site-footer">
+          <span>&copy; 2026 Shubham Ray</span>
+          <span class="footer-sep">&middot;</span>
+          <span>Computer Science &amp; Engineering &middot; SRM University, AP</span>
+        </footer>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Interactive College Course Registration System Modal -->
+  <div class="modal-backdrop" id="crsModal" hidden aria-modal="true" role="dialog" aria-labelledby="crsModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <span class="card-cat">Interactive C Simulation</span>
+          <h3 id="crsModalTitle">College Course Registration System</h3>
+        </div>
+        <button type="button" class="modal-close" id="crsClose" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-note">Try registering or dropping courses below &mdash; mirroring the structured menu &amp; seat-tracking logic of Shubham&rsquo;s C project.</p>
+        <div class="crs-table" id="crsTable"></div>
+        <div class="crs-summary-bar">
+          <span id="crsCredits">Total Credits: <strong>0</strong> / 20</span>
+          <span id="crsCount">Courses Registered: <strong>0</strong></span>
+        </div>
+        <div class="crs-log" id="crsLog">Ready. Select a course to register.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="portrait-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
